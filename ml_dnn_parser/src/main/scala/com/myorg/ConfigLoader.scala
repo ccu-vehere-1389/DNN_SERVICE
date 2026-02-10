@@ -63,7 +63,10 @@ object ConfigLoader {
       StructField("src_iface", StringType, nullable = true),
       StructField("input_file_name", StringType, nullable = true),
       StructField("client_nonempty_packet_count", LongType, nullable = true),
-      StructField("server_nonempty_packet_count", LongType, nullable = true)
+      StructField("server_nonempty_packet_count", LongType, nullable = true),
+      StructField("client_tcp_initial_flags", StringType, nullable = true),
+      StructField("server_tcp_initial_flags", StringType, nullable = true)
+      
 
     )), nullable = true),
     StructField("transport", StructType(Seq(
@@ -82,8 +85,14 @@ object ConfigLoader {
       StructField("dst_host", StringType, nullable = true),
       StructField("src_host", StringType, nullable = true)
     )), nullable = true),
+    StructField("datalink", StructType(Seq(
+      StructField("src_eth", StringType, nullable = true)
+
+    )), nullable = true),
     StructField("payload", StructType(Seq(
-      StructField("dns_domain_names", ArrayType(StringType, containsNull = true), nullable = true)
+      StructField("dns_domain_names", ArrayType(StringType, containsNull = true), nullable = true),
+      StructField("ssl_version", StringType, nullable = true),
+      StructField("tls_client_fingerprint", StringType, nullable = true),
     )), nullable = true)
   ))
 

@@ -27,7 +27,9 @@
                     "mu_c","mu_s","mu","Down_Up_Ratio","Avg_Bwd_Segment_Size","Packet_Length_Variance",
 
                     "Fwd_Pkt_Len_Max","TotLen_Fwd_Pkts","TotLen_Bwd_Pkts","Tot_Bwd_Pkts","Fwd_IAT_Std","Bwd_IAT_Std","Fwd_Pkt_Len_mean","Flow_Packets/s","FIN_Flag_Cnt",
-                    "Flow_IAT_Mean","session_total_bytes","packet_count","dns_domain_names"
+                    "Flow_IAT_Mean","session_total_bytes","packet_count","dns_domain_names",
+                    
+                    "term_clause","src_mac","client_tcp_flags","server_tcp_flags","ssl_version","tls_client_fingerprint"
                 ],
     "TO_EXCLUDE": ["Man In The Middle"],
     "AGENT_IP":"",
@@ -232,7 +234,14 @@
    "STD_SCALER_MODEL_PATH":"/usr/local/bin/mldnn/model/std_scaler_model",
    "SETUP_CONFIG_FILE_PATH":"/usr/local/etc/setup_info.json",
    "REDIS_PORT":7000,
-   "REDIS_DB":10
+   "REDIS_DB":10,
+   "ENABLE_DARKNET_SCAN":1,
+   "ACTIVE_IPS_PATH":"/usr/local/bin/mldnn/darknet_scan/Updated_Unique_Ips.csv",
+   "BASELINE_DAYS":14,
+   "ATTACKPROFILE_STORAGE_DIR":"/usr/local/bin/mldnn/darknet_scan/attack_profiles",
+   "BASELINE_STORAGE_DIR":"/usr/local/bin/mldnn/darknet_scan/baselines",
+   "ALERTS_PATH":"/usr/local/bin/mldnn/darknet_scan/alerts",
+   "DARKNET_LOG_PATH":"/var/log/mlanalysis/darknet.log"
   }
   
 

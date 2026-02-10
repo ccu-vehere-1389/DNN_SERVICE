@@ -1,6 +1,4 @@
 #Author: Nilesh Sengupta
-
-
 import os
 import csv
 import pandas as pd
@@ -53,6 +51,7 @@ from pyspark.ml.feature import IndexToString
 from pyspark.sql import functions as F
 from sklearn.feature_extraction.text import CountVectorizer
 from tunnel_session_predictor import process_tunnel_data
+from darknet_scan_predictor import process_darknet_scan_data
 
 
 
@@ -134,17 +133,19 @@ def make_parquet_predictions(model_file, parquet_files):
         data_for_counting_freq = pd.read_parquet(parquet_file, engine='fastparquet')
         data_for_counting_freq = data_for_counting_freq[data_for_counting_freq[str_protocol] != "dns"]
 
-        data = pd.read_parquet(parquet_file, engine='fastparquet').drop_duplicates(
-            subset=[str_dpi_protocol, str_src_ip, str_dst_ip],
-            keep='first'
-        )
+        tunnel_df=pd.read_parquet(parquet_file, engine='fastparquet')
+
+        #endpoint for tunnel_session_predictor (HTTP | HTTPS | DNS)
+        #process_tunnel_data(tunnel_df,config_loader_object,dnnutil_object)
+
+        #endpoint for Internal_Darknet_Scan
+        process_darknet_scan_data(tunnel_df,config_loader_object,dnnutil_object)
+
+
+        data = pd.read_parquet(parquet_file, engine='fastparquet').drop_duplicates(subset=[str_dpi_protocol, str_src_ip, str_dst_ip],keep='first')
         dns_data = data[data[str_protocol] == "dns"]
         if(config_loader_object.is_dga_enabled == 1):
             process_dns_data(dns_data)
-
-        #add endpoint for tunnel_session_predictor
-        tunnel_data=data    
-        process_tunnel_data(tunnel_data,config_loader_object,dnnutil_object)
 
 
         data = data[data[str_protocol] != "dns"]

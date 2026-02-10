@@ -334,6 +334,15 @@ packet_count,9,double
 
 dns_domain_names,10,array<string>
 
+term_clause,session.term_clause,string
+src_mac,datalink.src_eth,string
+client_tcp_flags,session.client_tcp_initial_flags,string
+server_tcp_flags,session.server_tcp_initial_flags,string
+ssl_version,payload.ssl_version,string
+tls_client_fingerprint,payload.tls_client_fingerprint,string
+
+
+
 
 
 

@@ -41,7 +41,7 @@ if __name__ == "__main__":
             REDIS_DB = config_loader_object.redis_db
 
 
-            SUBDOMAIN_THRESHOLD = 2
+            SUBDOMAIN_THRESHOLD = 1
             OUTPUT_FILE = "/home/sudipta/DNN_SERVICE/final_alerts.csv"
 
             r = redis.Redis(

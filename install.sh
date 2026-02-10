@@ -1,9 +1,12 @@
 #!/bin/bash
 
 cp /home/sudipta/DNN_SERVICE/tunnel_session_predictor.py /usr/local/bin/mldnn
+cp /home/sudipta/DNN_SERVICE/session_predictor.py /usr/local/bin/mldnn
+cp /home/sudipta/DNN_SERVICE/darknet_scan_predictor.py /usr/local/bin/mldnn
+#cp /home/sudipta/DNN_SERVICE/Updated_Unique_Ips.csv /usr/local/bin/mldnn/darknet_scan
 cp /home/sudipta/DNN_SERVICE/alert_supression.py /usr/local/bin/mldnn
 #cp /home/sudipta/DNN_SERVICE/mldnn.sh /usr/local/bin/mldnn
-# cp /home/sudipta/DNN_SERVICE/session_predictor.py /usr/local/bin/mldnn
+
 cp /home/sudipta/DNN_SERVICE/dnn_configloader.py /usr/local/bin/mldnn
 cp /home/sudipta/DNN_SERVICE/config.json /usr/local/etc/dictionaries/dnn
 

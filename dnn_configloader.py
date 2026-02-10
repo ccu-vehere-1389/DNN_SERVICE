@@ -60,6 +60,18 @@ class config_loader:
         self.redis_port=self.config["REDIS_PORT"]
         self.redis_db=self.config["REDIS_DB"]
 
+
+        #INTERNET_DARKNET_SCAN
+        self.is_darknet_scan_enabled = self.config["ENABLE_DARKNET_SCAN"]
+        self.active_ips_path=self.config["ACTIVE_IPS_PATH"]
+        self.baseline_days=self.config["BASELINE_DAYS"]
+        self.attackprofile_storage_dir=self.config["ATTACKPROFILE_STORAGE_DIR"]
+        self.baseline_storage_dir=self.config["BASELINE_STORAGE_DIR"]
+        self.alerts_path=self.config["ALERTS_PATH"]
+        self.darknet_log_path=self.config["DARKNET_LOG_PATH"]
+
+
+
         #Alert Suppress time is in mins in the config file
         self.alert_suppress_time = self.config["ALERT_SUPPRESS_TIME_WINDOW_MINS"]/60
         self.severity_threshold = self.config["SEVERITY_THRESHOLD"]

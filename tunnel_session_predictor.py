@@ -505,6 +505,7 @@ def create_spark_session(spark):
                 .appName("DNS Tunneling Detection")
                 .config("spark.submit.pyFiles", "/usr/local/bin/mldnn/tunnel_session_predictor.py,/usr/local/bin/mldnn/dnn_configloader.py,/usr/local/bin/mldnn/dnn_constant_utils.py,/usr/local/bin/mldnn/dnn_utils.py")
                 .getOrCreate())
+        logging.info("Spark session started for tunnel detection.")
     return spark
 
 # clean df
@@ -626,7 +627,7 @@ def alert_supression_logic(malicious_sessions):
             expr("labels[size(labels)-1]")
         )
     )
-
+    '''
     df = df.withColumn(
         "subdomain",
         concat_ws(
@@ -634,7 +635,15 @@ def alert_supression_logic(malicious_sessions):
             expr("slice(labels, 1, size(labels)-2)")
         )
     )
-
+    '''
+    df = df.withColumn(
+        "subdomain",
+        when(
+            size(col("labels")) > 2,
+            concat_ws(".", expr("slice(labels, 1, size(labels)-2)"))
+        ).otherwise(lit(""))
+    )
+    
     df = df.select(
         "timestamp", "src_ip", "sld", "subdomain", "domain_entropy"
     )
@@ -793,14 +802,19 @@ def make_dns_tunnel_prediction(df_final,spark):
 def shutdown_spark_session(spark):
     if spark:
         spark.stop() 
+    logging.info("spark session shutdown...")    
 
 
 def process_dns_tunnel_data(dns_tunnel_data):
 
     logging.info(f" DNS Tunnel Detection started...")
+    if dns_tunnel_data is None or dns_tunnel_data.empty:
+        logging.warning("DNS tunnel data is empty. Skipping.")
+        return
     dns_tunnel_data = dns_tunnel_data[["dns_domain_names", "session_id", "src_ip","start_time_str"]]
     spark = None
     spark = create_spark_session(spark)
+    
     df = spark.createDataFrame(dns_tunnel_data)
 
     # clean dns name
@@ -863,7 +877,8 @@ def process_tunnel_data(data, CONFIG_LOADER, DNNUTIL):
     # 'Bwd_Packets_Length_Total', 'Bwd_Packet_Length_Max', 'Fwd_IAT_Mean', 'client_pkt_cnt', 'server_pkt_cnt', 'client_total_payload_size', 'Flow_Duration',
     # 'backward_vs_forward', 'Bwd_Packet_Length_Mean', 'Flow_Bytes_per_s', 'Flow_IAT_Std', 'Bwd_Packets_per_s', 'Packet_Length_Mean', 'mu_c', 'mu_s', 'mu', 'Down_Up_Ratio',
     # 'Avg_Bwd_Segment_Size', 'Packet_Length_Variance', 'Fwd_Pkt_Len_Max', 'TotLen_Fwd_Pkts', 'TotLen_Bwd_Pkts', 'Tot_Bwd_Pkts', 'Fwd_IAT_Std', 'Bwd_IAT_Std', 'Fwd_Pkt_Len_mean',
-    # 'Flow_Packets/s', 'Flow_IAT_Mean', 'FIN_Flag_Cnt', 'session_total_bytes', 'packet_count'
+    # 'Flow_Packets/s', 'Flow_IAT_Mean', 'FIN_Flag_Cnt', 'session_total_bytes', 'packet_count','dns_domain_names', 'term_clause', 'src_mac', 'client_tcp_flags', 'server_tcp_flags',
+    #  'ssl_version', 'tls_client_fingerprint']
     '''
     
     # add here logic for dns
